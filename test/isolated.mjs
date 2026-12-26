@@ -104,24 +104,25 @@ try {
   assert.ok(!connector.connection)
   assert.deepEqual(new Set(connector.operations), new Set(binding.operations))
   const checks = { incompatible, unknown, availability: auth.availability }
-  if (manifest.views || manifest.widgets) {
-    assert.deepEqual(installed.languages, ['en','zh-Hans'])
-    for (const lang of installed.languages) {
-      const names = JSON.parse(readFileSync(new URL('../component/locales/' + lang + '.json', import.meta.url)))
-      for (const group of ['connectors','views','widgets','skills']) {
-        for (const item of manifest[group] ?? []) {
-          const key = group.slice(0,-1) + '.' + item.id + '.name'
-          assert.equal(installed.locales[lang][key], names[key])
-        }
-      }
-      const hint = installed.locales[lang]['connector.confluence.resourceHint']
-      assert.equal(hint, names['connector.confluence.resourceHint'])
-      assert.match(hint, /confluence\./)
-    }
+  for (const group of ['views','widgets','skills']) {
+    assert.deepEqual(manifest[group].map(item => item.id), [entry])
   }
+  assert.deepEqual(installed.languages, ['en','zh-Hans'])
+  for (const lang of installed.languages) {
+    const names = JSON.parse(readFileSync(new URL('../component/locales/' + lang + '.json', import.meta.url)))
+    for (const group of ['connectors','views','widgets','skills']) {
+      for (const item of manifest[group] ?? []) {
+        const key = group.slice(0,-1) + '.' + item.id + '.name'
+        assert.equal(installed.locales[lang][key], names[key])
+      }
+    }
+    const hint = installed.locales[lang]['connector.confluence.resourceHint']
+    assert.equal(hint, names['connector.confluence.resourceHint'])
+    assert.match(hint, /confluence\./)
+  }
+  const fixtures = JSON.parse(readFileSync(new URL('fixtures/contracts.json', import.meta.url)))
   for (const kind of ['view','widget']) {
     const item = manifest[kind + 's']?.[0]
-    if (!item) continue
     const widget = kind === 'widget'
     const page = JSON.parse(readFileSync(new URL('../component/' + item.entry, import.meta.url)))
     const configuration = widget ? {resource} : undefined
@@ -130,19 +131,27 @@ try {
     const bound = active.bindings.find(row => row.kind === kind)
     const scope = {area, binding:bound.id, version:bound.version, presentationVersion:4}
     assert.deepEqual((await api('page',scope)).page, page)
-    const ref = widget ? page.dataSources.find(row => row.operation === 'recent') : page.actions.find(row => row.operation === 'tree')
-    const denied = await api('invoke', { ...scope, operation:ref.operation, source:ref.id, input:{resource},
-      ...(widget ? {readOnly:true} : {}), requestID:randomUUID(), timeZone:'UTC', locale:widget ? 'zh-Hans' : 'en' }, true)
-    assert.equal(denied,403)
+    const references = widget ? page.dataSources : page.actions
+    assert.deepEqual(new Set(references.map(row => row.operation)), new Set(widget ? ['recent'] : operations))
+    const denials = {}
+    for (const ref of references) {
+      const {input} = fixtures.find(row => row.operation === ref.operation && row.caller === kind &&
+        row.output && row.expect === 'accept')
+      assert.equal(input.resource, resource)
+      const denied = await api('invoke', { ...scope, operation:ref.operation, source:ref.id, input,
+        ...(widget ? {readOnly:true} : {}), requestID:randomUUID(), timeZone:'UTC', locale:widget ? 'zh-Hans' : 'en' }, true)
+      assert.equal(denied,403,ref.operation)
+      denials[ref.operation] = denied
+    }
     await change('remove',{binding:bound.id})
-    checks[kind] = {unconnected:denied, removed:await api('page',scope,true)}
+    const removed = await api('page',scope,true)
+    assert.equal(removed,403)
+    checks[kind] = {denials, removed}
   }
   await change('remove', { binding: connector.id })
-  if (manifest.skills) {
-    await change('bind', { binding: { area, installation, kind:'skill', entry, enabled:true } })
-    assert.deepEqual((await catalog()).bindings.map(row => row.kind), ['skill'])
-    checks.guidance = true
-  }
+  await change('bind', { binding: { area, installation, kind:'skill', entry, enabled:true } })
+  assert.deepEqual((await catalog()).bindings.map(row => row.kind), ['skill'])
+  checks.guidance = true
   await change('leave', membership)
   await change('uninstall', { installation })
   const final = await catalog()
