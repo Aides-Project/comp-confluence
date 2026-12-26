@@ -112,3 +112,57 @@ test('A historical citation and comparison use the same root, page and numbered 
     assert.ok(now.changes.includes(row.paragraphs.split('\n')[1]))
   }
 })
+
+const writes = ['save','publish','update']
+const preflight = mode => cases.find(row => row.operation === 'review' && row.input.mode === mode)
+const verified = id => cases.find(row => row.operation === id)
+
+test('Only the trusted panel can collect a change and request a matching review', () => {
+  assert.deepEqual(Object.keys(actions).sort(), [...reads, 'review', ...writes].sort())
+  assert.equal(page.state.mode, 'save')
+  for (const field of ['title','body','review','visibility']) assert.equal(page.state[field], '')
+  for (const mode of writes) {
+    const request = verified(mode).input
+    const review = preflight(mode)
+    assert.deepEqual(parameters('review',{...request, mode}), review.input)
+    const [{id, version, visibility, review:ticket}] = review.output.items
+    const state = {resource, id, version, visibility, review:ticket, title:request.title, body:request.body,
+      query:'unrelated', parent:'999', mode}
+    assert.deepEqual(parameters(mode, state), request)
+    for (const key of ['id','version','visibility','review']) {
+      const missing = parameters(mode, {...state, [key]:''})
+      assert.equal(missing[key], '')
+      const field = connector.operations.find(x => x.id === mode).input.properties[key]
+      assert.ok(field.minLength > missing[key].length)
+    }
+  }
+})
+
+test('The page never adopts a server revision or draft as local input after a conflict', () => {
+  const current = verified('update').output.items[0]
+  const original = verified('update').input
+  const form = {...original, result:current, server:current, row:current}
+  assert.notEqual(current.version, original.version)
+  assert.notEqual(current.body, original.body)
+  assert.deepEqual(parameters('update',form), original)
+  assert.deepEqual(parameters('detail',{...form,version:''}), {resource,id:current.id,version:''})
+  assert.deepEqual(parameters('diff',form), {resource,id:current.id,version:original.version})
+  assert.deepEqual(parameters('draft',form), {resource,id:current.id})
+  for (const id of ['review', ...writes]) {
+    for (const value of Object.values(actions[id].input)) assert.match(value, /^\$state\./)
+    assert.ok(!nodes.some(x => x.type !== 'result' && x.action === id))
+  }
+})
+
+test('Review and receipt rows distinguish unpublished, published and appended versions without review values', () => {
+  for (const row of cases.filter(x => ['review', ...writes].includes(x.operation))) {
+    const {id,title,version,state} = row.output.items[0]
+    assert.deepEqual(project(row), [{id,title,version,state}])
+  }
+  const [saved, published, appended] = writes.map(id => project(verified(id))[0])
+  assert.equal(saved.state, 'draft')
+  assert.equal(published.state, 'current')
+  assert.equal(published.id, saved.id)
+  assert.equal(appended.id, published.id)
+  assert.equal(Number(appended.version), Number(published.version) + 1)
+})
