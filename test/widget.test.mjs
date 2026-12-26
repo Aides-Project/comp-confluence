@@ -41,3 +41,52 @@ test('The heading opens Confluence without passing a row, a request or an extern
   }
   assert.ok(nodes.some(node => node.text === '@l10n:tile.read'))
 })
+
+test('Rows preserve page identity and revision while hiding bodies, links and private fields', () => {
+  const lists = nodes.filter(node => node.type === 'list')
+  assert.equal(lists.length, 1)
+  const [list] = lists
+  assert.deepEqual(list.fields, ['title', 'updated', 'id', 'version'])
+  assert.deepEqual(Object.keys(list.columns), list.fields)
+  assert.deepEqual(list.fields.filter(key => list.columns[key].detail), ['id', 'version'])
+  assert.deepEqual(list.columns.updated, { label: '@l10n:tile.updated', format: 'dateTime', timeZone: 'local' })
+  for (const key of list.fields) {
+    assert.ok(recent.output.properties.items.items.required.includes(key))
+    assert.match(list.columns[key].label, /^@l10n:tile\./)
+  }
+  const [page] = ok.output.items
+  const denied = samples.find(row => row.expect === 'deny' && row.output?.items[0]?.body).output.items[0]
+  const visible = row => Object.fromEntries(list.fields.map(key => [key, row[key]]))
+  assert.deepEqual(visible(denied), visible(page))
+  const second = { ...page, id: '9007199254740993', version: '1' }
+  assert.deepEqual([page, second].map(visible).map(({ title, id, version }) => [title, id, version]), [
+    [page.title, page.id, page.version], [page.title, '9007199254740993', '1']
+  ])
+})
+
+test('Only current response metadata supplies the site, space, root, check time and delay', () => {
+  const fields = nodes.filter(node => node.source && node.type !== 'list')
+  assert.deepEqual(fields.map(node => node.fields), [['site'], ['space'], ['root'], ['asOf'], ['retryAfter']])
+  for (const node of fields) {
+    const [key] = node.fields
+    assert.equal(node.type, 'text')
+    assert.deepEqual(Object.keys(node.columns), [key])
+    assert.ok(recent.output.properties[key])
+    assert.ok(nodes.some(label => label.text === node.columns[key].label))
+    assert.ok(!(key in recent.output.properties.items.items.properties))
+  }
+  assert.deepEqual(fields[3].columns.asOf, { label: '@l10n:tile.checked', format: 'dateTime', timeZone: 'local' })
+  assert.deepEqual(fields[4].columns.retryAfter, {
+    label: '@l10n:tile.retry', format: 'decimal', scale: 0, unit: '@l10n:tile.seconds'
+  })
+  // The native account panel interprets status and suppresses the empty message on warnings.
+  assert.deepEqual(recent.output.properties.status.enum.toSorted(), ['empty', 'offline', 'ok', 'partial', 'rateLimited'])
+  assert.equal(widget.emptyState, '@l10n:tile.empty')
+  assert.equal(widget.errorState, '@l10n:tile.error')
+  for (const status of ['offline', 'rateLimited']) {
+    const { output } = samples.find(row => row.expect === 'accept' && row.output?.status === status)
+    assert.deepEqual(output.items, [])
+    assert.equal(output.retryAfter > 0, status === 'rateLimited')
+    for (const key of ['site', 'space', 'root', 'asOf']) assert.ok(!(key in output))
+  }
+})
