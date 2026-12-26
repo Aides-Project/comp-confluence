@@ -55,5 +55,26 @@
   "page.published": "Published page",
   "page.appended": "Updated page",
   "page.safety": "Use the review panel to save, publish or append. Check the audience. Publishing or appending may notify watchers. Keep your own text and compare again if the version changes.",
-  "page.recover": "If a request was interrupted, check the draft list and page history in Confluence before you start another review."
+  "page.recover": "If a request was interrupted, check the draft list and page history in Confluence before you start another review.",
+  "widget.confluence.name": "Recent Confluence changes",
+  "tile.access": "Recent Confluence changes. Expand a page for its ID and version.",
+  "tile.empty": "No recent pages are visible under this root.",
+  "tile.error": "Couldn’t load recent changes. Check your Confluence connection and access to the root page, then reload.",
+  "tile.resource": "Root reference",
+  "tile.hint": "Use the authorized confluence.CLOUD_UUID.SPACE_ID.ROOT_PAGE_ID reference from your Confluence connection.",
+  "tile.recent": "Show recent page changes",
+  "tile.site": "Site",
+  "tile.space": "Space",
+  "tile.root": "Root page ID",
+  "tile.checked": "Last checked",
+  "tile.title": "Page title",
+  "tile.updated": "Updated",
+  "tile.id": "Page ID",
+  "tile.version": "Version",
+  "tile.retry": "Retry delay",
+  "tile.seconds": {
+    "one": "{count} second",
+    "other": "{count} seconds"
+  },
+  "tile.read": "Expand a row for its page ID. Open the widget heading, select the same root and enter the ID to read the page."
 }

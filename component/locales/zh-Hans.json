@@ -55,5 +55,25 @@
   "page.published": "已发布页面",
   "page.appended": "已追加段落的页面",
   "page.safety": "请在复核面板中保存、发布或追加。先确认谁能看到页面。发布和追加可能通知关注者。版本发生变化时，请保留自己的文字并重新比较。",
-  "page.recover": "请求中断时，请先在 Confluence 核对草稿列表和页面历史，再开始新的复核。"
+  "page.recover": "请求中断时，请先在 Confluence 核对草稿列表和页面历史，再开始新的复核。",
+  "widget.confluence.name": "Confluence 近期变更",
+  "tile.access": "Confluence 近期变更。展开页面可查看页面 ID 和版本。",
+  "tile.empty": "此根页面下暂无可见的近期变更。",
+  "tile.error": "无法加载近期变更。请检查 Confluence 连接和根页面的访问权限，再重新加载。",
+  "tile.resource": "根页面引用",
+  "tile.hint": "使用 Confluence 连接中已授权的引用，格式为 confluence.云站点UUID.空间ID.根页面ID。",
+  "tile.recent": "查看近期页面变更",
+  "tile.site": "站点",
+  "tile.space": "空间",
+  "tile.root": "根页面 ID",
+  "tile.checked": "上次检查",
+  "tile.title": "页面标题",
+  "tile.updated": "更新于",
+  "tile.id": "页面 ID",
+  "tile.version": "版本",
+  "tile.retry": "重试等待时间",
+  "tile.seconds": {
+    "other": "{count} 秒"
+  },
+  "tile.read": "展开一行查看页面 ID。点按小组件标题，选择同一根页面，输入 ID 后选择“阅读页面”。"
 }
