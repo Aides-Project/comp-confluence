@@ -1,52 +1,74 @@
-# confluence
+# Confluence for Aides
+
+[简体中文](README.zh-Hans.md)
 
 ## Overview
 
-Find Confluence pages and prepare changes against the latest revision.
+Find a decision in Confluence Cloud, check which revision it came from and prepare a follow-up page. You choose the site, space and page tree. This local build needs a reviewed Confluence connection before it can access a live site.
 
 ## Features
 
-The starter Skill edits one paragraph while keeping names, numbers and quoted text intact.
+- Browse child pages, search by keyword or see recent changes. Each result shows its page ID. Open a page to read numbered paragraphs and check the source link. Compare a previous revision with the current page.
+- Keep your own notes local, save a new child as a remote draft or publish an unchanged draft after a separate review. To extend a published page, append plain paragraphs. Changes never rename or delete pages.
+- Add a read-only widget for recent changes under one root. It shows up to five accessible pages. Check the timestamp and status. Partial results can mean there are more pages or access has changed. Open the component to continue.
 
 ## Getting started
 
-Enable **Edit prose** in a disposable Area and select it in Chat.
+1. Enable Confluence in the intended Area. Connect your Confluence Cloud account through the workspace host. Select display access. Enable page, hierarchy, space and search access to browse. Jira sign-in is separate.
+2. Add each allowed root on its own line as `confluence.CLOUD_UUID.SPACE_ID.ROOT_PAGE_ID`. Find the lowercase [cloud ID](https://support.atlassian.com/jira/kb/retrieve-my-atlassian-sites-cloud-id/) at `/_edge/tenant_info` on your site. Get the numeric space ID from space settings or your administrator and the numeric page ID from the page URL. Example for space 22 and root 33 is `confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33`.
+3. Select the authorized reference in the page. Browse with an empty parent ID to start at the root, or search for `review`. Use letters, numbers and spaces, up to 160 UTF-8 bytes. Follow the next page number if present. Each page has up to ten items and you can request up to ten pages. Narrow the query for more precise results.
+4. Open a result by ID. Compare the site, space, title, revision and paragraph numbers before following a source link. Reopen a citation through a fresh read after reconnecting. For the widget, choose the same connection and authorized root. Keep private titles out of the widget name.
 
 ## Examples
 
-Ask “Make this clearer” and provide a sample such as “The lab opens at 9 on Friday.”
+Ask “Find the last review decision, cite it and draft a retrospective.” The Skill explains the workflow. Keep the search and source text in the native page, outside Chat. Search for `design review`, inspect the relevant version and note the exact paragraph, for example Design [TEST] · Review · v2 · ¶2, with the original link. Prepare your own permitted text locally. Preserve a separate copy of your own writing before switching accounts or closing the editor.
+
+- **Save a draft.** Preview the parent page. Check the account, target, version and visibility, enter your title and plain text and approve creation. Check that the new ID differs from its parent and that the result is `draft`. Collaborators may see a remote draft. Declining publication leaves it unpublished.
+- **Publish.** Review your own never-published draft by its new ID. Compare the parent, audience, title and exact text with your copy. Submit the unchanged title and body and approve publication separately. Check for `current` on the same ID.
+- **Append.** Review the current page, keep its title and submit only new paragraphs. Verify the new revision and compare it with the previous one. Publication or an append may notify watchers. A concurrent change is still possible after the last check.
+
+Each submission needs the matching preview's version, visibility and single-use review value. This value expires after ten minutes or a host restart. Keep it in the native form. It cannot authorize a change by itself. If a write is interrupted, check drafts, page IDs, versions and content in Confluence before considering another preview. Never resubmit an uncertain change automatically.
 
 ## Requirements
 
-Use a compatible Aides build and a disposable workspace for development.
+Use Aides 0.8.3 or later with presentation v4, the Confluence adapter and matching `service:1`, `ecosystemServices:2` and `serviceGroups:1` on the client and host. Upgrade incompatible devices first. Live access needs a network connection, an approved sign-in, an eligible Confluence Cloud site and permission to the selected pages. Your organization's plan and policies apply. This component makes no purchases. If sign-in is unavailable, ask the administrator to check registration. Never enter a token.
+
+Titles are limited to 255 UTF-8 bytes and submissions to 8,192 UTF-8 bytes and 200 lines. The reader handles up to 512 blocks and 32,768 UTF-8 bytes of visible text. Unrecognized embeds and macros appear as […]. Comparisons cover visible text only. Use Confluence for formatted editing, uncertain permissions, unsupported hierarchies or competing drafts. If offline, reconnect before reading. If rate limited, wait for the indicated interval.
 
 ## Permissions
 
-The starter Skill requests no additional file, account or network access.
+The host uses [delegated Confluence access](https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/) to check identity, site access, pages, ancestry and space. Search, browsing and recent activity require content search permission. Enable page writing only for the changes you need. Each write needs its own approval. The provider receives your queries, target IDs and approved changes. The host checks page restrictions and the current version again before writing.
+
+Content and derived information are restricted to native display. The Skill has no data access. The component grants no model use, persistent content storage, indexing, embedding, background automation or forwarding. To narrow access, remove the broader root first. Disable actions or remove the binding in the Area, disconnect the account and verify revocation in Atlassian. Removing the component leaves remote changes intact. On reinstall or upgrade, check the account, selected roots and previously disabled actions.
 
 ## Development
 
-Check out [the tools](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26) at the pinned commit.
-Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in that checkout.
-Replace the starter Skill, tests and documentation before distribution.
+Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26). Repeat with the reviewed candidate tools to verify both service negotiation markers. Keep workflow pins unchanged until compatible tools are publicly available and approved.
 
 ~~~sh
+node "$AIDES_COMPONENT_CLI" inspect
 node "$AIDES_COMPONENT_CLI" validate
+node "$AIDES_COMPONENT_CLI" locales
+node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json
+node --test test/*.test.mjs
 node "$AIDES_COMPONENT_CLI" publication check
-node --test 'test/**/*.test.{js,mjs,cjs,ts,mts,cts}'
-node "$AIDES_COMPONENT_CLI" package
-node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
+node "$AIDES_COMPONENT_CLI" publication check --version 1.0.0
+node "$AIDES_COMPONENT_CLI" package component dist
+node "$AIDES_COMPONENT_CLI" verify dist/confluence-1.0.0.zip dist/confluence-1.0.0.zip.sha256
 ~~~
 
-Review GitHub About with `node "$AIDES_COMPONENT_CLI" publication about OWNER/comp-confluence`.
-An authorized creator can append `--apply` to fill a blank description.
-Move user changes from Unreleased to the manifest version in [the changelog](CHANGELOG.md).
-Run `publication check --version X.Y.Z` before requesting a matching protected tag.
+With the candidate CLI and AIDES_DEBUG_SERVER set to the matching debug executable, run the isolated lifecycle test below. This test installs a local ZIP without connecting to Atlassian. Follow the [connection checklist](CONNECTION.md) before authorized sandbox validation.
+
+~~~sh
+node "$AIDES_COMPONENT_CLI" inspect dist/confluence-1.0.0.zip
+node test/isolated.mjs dist/confluence-1.0.0.zip
+node "$(dirname "$AIDES_COMPONENT_CLI")/isolated.mts" dist/confluence-1.0.0.zip
+~~~
 
 ## Contributing
 
-Follow the [contribution guide](CONTRIBUTING.md) and use synthetic data.
+Follow the [contribution guide](CONTRIBUTING.md). Use synthetic examples, test denied operations and update both languages and the [changelog](CHANGELOG.md) together.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE) covers this component. Confluence pages retain their own rights.

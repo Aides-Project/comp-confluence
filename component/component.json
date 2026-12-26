@@ -1,16 +1,31 @@
 {
   "schemaVersion": 1,
   "id": "confluence",
-  "name": "confluence",
+  "name": "Confluence",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Find Confluence pages and prepare changes against the latest revision.",
+  "minAidesVersion": "0.8.3",
+  "description": "Search a Confluence page tree, compare versions and review drafts before publishing.",
   "license": "MIT",
-  "skills": [
+  "connectors": [
     {
-      "id": "example",
-      "name": "Edit prose",
-      "entry": "skills/example/SKILL.md"
+      "id": "confluence",
+      "name": "Confluence Cloud",
+      "entry": "connector/confluence.json"
     }
+  ],
+  "keywords": [
+    "Confluence",
+    "Atlassian",
+    "wiki",
+    "page tree",
+    "revision",
+    "draft",
+    "retrospective",
+    "知识库",
+    "空间",
+    "页面树",
+    "版本",
+    "草稿",
+    "复盘"
   ]
 }
