@@ -1,0 +1,85 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:widget.confluence.name",
+  "accessibility": "@l10n:tile.access",
+  "target": "confluence",
+  "emptyState": "@l10n:tile.empty",
+  "errorState": "@l10n:tile.error",
+  "configuration": {
+    "type": "object",
+    "properties": {
+      "resource": {
+        "type": "string", "format": "resource", "minLength": 1, "maxLength": 88,
+        "title": "@l10n:tile.resource", "description": "@l10n:tile.hint"
+      }
+    },
+    "required": ["resource"],
+    "additionalProperties": false
+  },
+  "dataSources": [
+    {
+      "id": "recent", "operation": "recent", "name": "@l10n:tile.recent",
+      "input": { "resource": "$state.resource" }
+    }
+  ],
+  "layout": [
+    {
+      "type": "row",
+      "children": [
+        { "type": "text", "text": "@l10n:tile.site" },
+        {
+          "type": "text", "source": "recent", "fields": ["site"],
+          "columns": { "site": { "label": "@l10n:tile.site" } }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        { "type": "text", "text": "@l10n:tile.space" },
+        {
+          "type": "text", "source": "recent", "fields": ["space"],
+          "columns": { "space": { "label": "@l10n:tile.space" } }
+        },
+        { "type": "text", "text": "@l10n:tile.root" },
+        {
+          "type": "text", "source": "recent", "fields": ["root"],
+          "columns": { "root": { "label": "@l10n:tile.root" } }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        { "type": "text", "text": "@l10n:tile.checked" },
+        {
+          "type": "text", "source": "recent", "fields": ["asOf"],
+          "columns": { "asOf": { "label": "@l10n:tile.checked", "format": "dateTime", "timeZone": "local" } }
+        }
+      ]
+    },
+    {
+      "type": "list", "source": "recent",
+      "fields": ["title", "updated", "id", "version"],
+      "columns": {
+        "title": { "label": "@l10n:tile.title" },
+        "updated": { "label": "@l10n:tile.updated", "format": "dateTime", "timeZone": "local" },
+        "id": { "label": "@l10n:tile.id", "detail": true },
+        "version": { "label": "@l10n:tile.version", "detail": true }
+      }
+    },
+    {
+      "type": "row",
+      "children": [
+        { "type": "text", "text": "@l10n:tile.retry" },
+        {
+          "type": "text", "source": "recent", "fields": ["retryAfter"],
+          "columns": {
+            "retryAfter": { "label": "@l10n:tile.retry", "format": "decimal", "scale": 0, "unit": "@l10n:tile.seconds" }
+          }
+        }
+      ]
+    },
+    { "type": "text", "text": "@l10n:tile.read" }
+  ]
+}
