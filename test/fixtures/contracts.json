@@ -1,0 +1,2421 @@
+[
+  {
+    "connector": "confluence",
+    "operation": "tree",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "confluence",
+    "operation": "tree",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "tree",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "tree",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "tree",
+    "input": {
+      "resource": ""
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "tree",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "tree",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "items": [
+        {
+          "id": "44",
+          "version": "2",
+          "title": "Review",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=44",
+          "state": "current",
+          "updated": "2026-12-25T12:00:00Z",
+          "parent": "33"
+        }
+      ],
+      "site": "https://team.atlassian.net",
+      "space": "Design",
+      "root": "33",
+      "asOf": "2026-12-25T12:00:00Z",
+      "next": ""
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "confluence",
+    "operation": "tree",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "items": [
+        {
+          "id": "44",
+          "version": "2",
+          "title": "Review",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=44",
+          "state": "current",
+          "updated": "2026-12-25T12:00:00Z",
+          "parent": "33"
+        }
+      ],
+      "secret": "forbidden",
+      "site": "https://team.atlassian.net",
+      "space": "Design",
+      "root": "33",
+      "asOf": "2026-12-25T12:00:00Z",
+      "next": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "search",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "query": "Review"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "confluence",
+    "operation": "search",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "query": "Review"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "search",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "query": "Review"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "search",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "query": "Review"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "search",
+    "input": {
+      "resource": "",
+      "query": "Review"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "search",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "query": "Review",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "search",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "query": "Review"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "items": [
+        {
+          "id": "44",
+          "version": "2",
+          "title": "Review",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=44",
+          "state": "current",
+          "updated": "2026-12-25T12:00:00Z",
+          "parent": "33"
+        }
+      ],
+      "site": "https://team.atlassian.net",
+      "space": "Design",
+      "root": "33",
+      "asOf": "2026-12-25T12:00:00Z",
+      "next": ""
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "confluence",
+    "operation": "search",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "query": "Review"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "items": [
+        {
+          "id": "44",
+          "version": "2",
+          "title": "Review",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=44",
+          "state": "current",
+          "updated": "2026-12-25T12:00:00Z",
+          "parent": "33"
+        }
+      ],
+      "secret": "forbidden",
+      "site": "https://team.atlassian.net",
+      "space": "Design",
+      "root": "33",
+      "asOf": "2026-12-25T12:00:00Z",
+      "next": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "recent",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "confluence",
+    "operation": "recent",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33"
+    },
+    "caller": "widget",
+    "expect": "accept"
+  },
+  {
+    "connector": "confluence",
+    "operation": "recent",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "recent",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "recent",
+    "input": {
+      "resource": ""
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "recent",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "recent",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "items": [
+        {
+          "id": "44",
+          "version": "2",
+          "title": "Review",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=44",
+          "state": "current",
+          "updated": "2026-12-25T12:00:00Z",
+          "parent": "33"
+        }
+      ],
+      "site": "https://team.atlassian.net",
+      "space": "Design",
+      "root": "33",
+      "asOf": "2026-12-25T12:00:00Z",
+      "next": ""
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "confluence",
+    "operation": "recent",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "items": [
+        {
+          "id": "44",
+          "version": "2",
+          "title": "Review",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=44",
+          "state": "current",
+          "updated": "2026-12-25T12:00:00Z",
+          "parent": "33"
+        }
+      ],
+      "secret": "forbidden",
+      "site": "https://team.atlassian.net",
+      "space": "Design",
+      "root": "33",
+      "asOf": "2026-12-25T12:00:00Z",
+      "next": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "detail",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "44"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "confluence",
+    "operation": "detail",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "44"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "detail",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "44"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "detail",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "44"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "detail",
+    "input": {
+      "resource": "",
+      "id": "44"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "detail",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "44",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "detail",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "44"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "items": [
+        {
+          "id": "44",
+          "version": "2",
+          "state": "current",
+          "parent": "33",
+          "title": "Review",
+          "updated": "2026-12-25T12:00:00Z",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=44",
+          "body": "Decision\nKeep the Friday review",
+          "paragraphs": "¶1 Decision\n¶2 Keep the Friday review",
+          "citation": "Design [TEST] · Review · v2 · ¶1–2 · https://team.atlassian.net/wiki/pages/viewpage.action?pageId=44"
+        }
+      ],
+      "site": "https://team.atlassian.net",
+      "space": "Design",
+      "root": "33",
+      "asOf": "2026-12-25T12:00:00Z",
+      "next": ""
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "confluence",
+    "operation": "detail",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "44"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "items": [
+        {
+          "id": "44",
+          "version": "2",
+          "state": "current",
+          "parent": "33",
+          "title": "Review",
+          "updated": "2026-12-25T12:00:00Z",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=44",
+          "body": "Decision\nKeep the Friday review",
+          "paragraphs": "¶1 Decision\n¶2 Keep the Friday review",
+          "citation": "Design [TEST] · Review · v2 · ¶1–2 · https://team.atlassian.net/wiki/pages/viewpage.action?pageId=44"
+        }
+      ],
+      "secret": "forbidden",
+      "site": "https://team.atlassian.net",
+      "space": "Design",
+      "root": "33",
+      "asOf": "2026-12-25T12:00:00Z",
+      "next": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "diff",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "44",
+      "version": "1"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "confluence",
+    "operation": "diff",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "44",
+      "version": "1"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "diff",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "44",
+      "version": "1"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "diff",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "44",
+      "version": "1"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "diff",
+    "input": {
+      "resource": "",
+      "id": "44",
+      "version": "1"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "diff",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "44",
+      "version": "1",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "diff",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "44",
+      "version": "1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "items": [
+        {
+          "id": "44",
+          "version": "2",
+          "state": "current",
+          "parent": "33",
+          "title": "Review",
+          "updated": "2026-12-25T12:00:00Z",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=44",
+          "body": "Decision\nKeep the Friday review",
+          "paragraphs": "¶1 Decision\n¶2 Keep the Friday review",
+          "citation": "Design [TEST] · Review · v2 · ¶1–2 · https://team.atlassian.net/wiki/pages/viewpage.action?pageId=44",
+          "changes": "− ¶2 Move the Friday review\n+ ¶2 Keep the Friday review"
+        }
+      ],
+      "site": "https://team.atlassian.net",
+      "space": "Design",
+      "root": "33",
+      "asOf": "2026-12-25T12:00:00Z",
+      "next": ""
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "confluence",
+    "operation": "diff",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "44",
+      "version": "1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "items": [
+        {
+          "id": "44",
+          "version": "2",
+          "state": "current",
+          "parent": "33",
+          "title": "Review",
+          "updated": "2026-12-25T12:00:00Z",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=44",
+          "body": "Decision\nKeep the Friday review",
+          "paragraphs": "¶1 Decision\n¶2 Keep the Friday review",
+          "citation": "Design [TEST] · Review · v2 · ¶1–2 · https://team.atlassian.net/wiki/pages/viewpage.action?pageId=44",
+          "changes": "− ¶2 Move the Friday review\n+ ¶2 Keep the Friday review"
+        }
+      ],
+      "secret": "forbidden",
+      "site": "https://team.atlassian.net",
+      "space": "Design",
+      "root": "33",
+      "asOf": "2026-12-25T12:00:00Z",
+      "next": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "draft",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "55"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "confluence",
+    "operation": "draft",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "55"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "draft",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "55"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "draft",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "55"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "draft",
+    "input": {
+      "resource": "",
+      "id": "55"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "draft",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "55",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "draft",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "55"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "items": [
+        {
+          "id": "55",
+          "version": "1",
+          "state": "draft",
+          "parent": "44",
+          "title": "Retrospective",
+          "updated": "2026-12-25T12:00:00Z",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=55",
+          "body": "Keep the Friday review\nAssign a facilitator",
+          "paragraphs": "¶1 Keep the Friday review\n¶2 Assign a facilitator",
+          "citation": "Design [TEST] · Retrospective · v1 · ¶1–2 · https://team.atlassian.net/wiki/pages/viewpage.action?pageId=55"
+        }
+      ],
+      "site": "https://team.atlassian.net",
+      "space": "Design",
+      "root": "33",
+      "asOf": "2026-12-25T12:00:00Z",
+      "next": ""
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "confluence",
+    "operation": "draft",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "55"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "items": [
+        {
+          "id": "55",
+          "version": "1",
+          "state": "draft",
+          "parent": "44",
+          "title": "Retrospective",
+          "updated": "2026-12-25T12:00:00Z",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=55",
+          "body": "Keep the Friday review\nAssign a facilitator",
+          "paragraphs": "¶1 Keep the Friday review\n¶2 Assign a facilitator",
+          "citation": "Design [TEST] · Retrospective · v1 · ¶1–2 · https://team.atlassian.net/wiki/pages/viewpage.action?pageId=55"
+        }
+      ],
+      "secret": "forbidden",
+      "site": "https://team.atlassian.net",
+      "space": "Design",
+      "root": "33",
+      "asOf": "2026-12-25T12:00:00Z",
+      "next": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "review",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "44",
+      "mode": "save"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "confluence",
+    "operation": "review",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "44",
+      "mode": "save"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "review",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "44",
+      "mode": "save"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "review",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "44",
+      "mode": "save"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "review",
+    "input": {
+      "resource": "",
+      "id": "44",
+      "mode": "save"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "review",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "44",
+      "mode": "save",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "review",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "44",
+      "mode": "save"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "items": [
+        {
+          "id": "44",
+          "version": "2",
+          "title": "Review",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=44",
+          "state": "current",
+          "updated": "2026-12-25T12:00:00Z",
+          "parent": "33",
+          "review": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "visibility": "restricted · TEST · 44"
+        }
+      ],
+      "site": "https://team.atlassian.net",
+      "space": "Design",
+      "root": "33",
+      "asOf": "2026-12-25T12:00:00Z",
+      "next": ""
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "confluence",
+    "operation": "review",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "44",
+      "mode": "save"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "items": [
+        {
+          "id": "44",
+          "version": "2",
+          "title": "Review",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=44",
+          "state": "current",
+          "updated": "2026-12-25T12:00:00Z",
+          "parent": "33",
+          "review": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "visibility": "restricted · TEST · 44"
+        }
+      ],
+      "secret": "forbidden",
+      "site": "https://team.atlassian.net",
+      "space": "Design",
+      "root": "33",
+      "asOf": "2026-12-25T12:00:00Z",
+      "next": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "save",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "44",
+      "version": "2",
+      "visibility": "restricted · TEST · 44",
+      "review": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "title": "Retrospective",
+      "body": "Keep the Friday review\nAssign a facilitator"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "confluence",
+    "operation": "save",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "44",
+      "version": "2",
+      "visibility": "restricted · TEST · 44",
+      "review": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "title": "Retrospective",
+      "body": "Keep the Friday review\nAssign a facilitator"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "save",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "44",
+      "version": "2",
+      "visibility": "restricted · TEST · 44",
+      "review": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "title": "Retrospective",
+      "body": "Keep the Friday review\nAssign a facilitator"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "save",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "44",
+      "version": "2",
+      "visibility": "restricted · TEST · 44",
+      "review": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "title": "Retrospective",
+      "body": "Keep the Friday review\nAssign a facilitator"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "save",
+    "input": {
+      "resource": "",
+      "id": "44",
+      "version": "2",
+      "visibility": "restricted · TEST · 44",
+      "review": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "title": "Retrospective",
+      "body": "Keep the Friday review\nAssign a facilitator"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "save",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "44",
+      "version": "2",
+      "visibility": "restricted · TEST · 44",
+      "review": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "title": "Retrospective",
+      "body": "Keep the Friday review\nAssign a facilitator",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "save",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "44",
+      "version": "2",
+      "visibility": "restricted · TEST · 44",
+      "review": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "title": "Retrospective",
+      "body": "Keep the Friday review\nAssign a facilitator"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "items": [
+        {
+          "id": "55",
+          "version": "1",
+          "state": "draft",
+          "parent": "44",
+          "title": "Retrospective",
+          "updated": "2026-12-25T12:00:00Z",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=55",
+          "body": "Keep the Friday review\nAssign a facilitator",
+          "paragraphs": "¶1 Keep the Friday review\n¶2 Assign a facilitator",
+          "citation": "Design [TEST] · Retrospective · v1 · ¶1–2 · https://team.atlassian.net/wiki/pages/viewpage.action?pageId=55"
+        }
+      ],
+      "site": "https://team.atlassian.net",
+      "space": "Design",
+      "root": "33",
+      "asOf": "2026-12-25T12:00:00Z",
+      "next": ""
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "confluence",
+    "operation": "save",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "44",
+      "version": "2",
+      "visibility": "restricted · TEST · 44",
+      "review": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "title": "Retrospective",
+      "body": "Keep the Friday review\nAssign a facilitator"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "items": [
+        {
+          "id": "55",
+          "version": "1",
+          "state": "draft",
+          "parent": "44",
+          "title": "Retrospective",
+          "updated": "2026-12-25T12:00:00Z",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=55",
+          "body": "Keep the Friday review\nAssign a facilitator",
+          "paragraphs": "¶1 Keep the Friday review\n¶2 Assign a facilitator",
+          "citation": "Design [TEST] · Retrospective · v1 · ¶1–2 · https://team.atlassian.net/wiki/pages/viewpage.action?pageId=55"
+        }
+      ],
+      "secret": "forbidden",
+      "site": "https://team.atlassian.net",
+      "space": "Design",
+      "root": "33",
+      "asOf": "2026-12-25T12:00:00Z",
+      "next": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "save",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "44",
+      "version": "2",
+      "visibility": "restricted · TEST · 44",
+      "review": "",
+      "title": "Retrospective",
+      "body": "Keep the Friday review\nAssign a facilitator"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "publish",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "55",
+      "version": "1",
+      "visibility": "restricted · TEST · 44",
+      "review": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "title": "Retrospective",
+      "body": "Keep the Friday review\nAssign a facilitator"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "confluence",
+    "operation": "publish",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "55",
+      "version": "1",
+      "visibility": "restricted · TEST · 44",
+      "review": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "title": "Retrospective",
+      "body": "Keep the Friday review\nAssign a facilitator"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "publish",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "55",
+      "version": "1",
+      "visibility": "restricted · TEST · 44",
+      "review": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "title": "Retrospective",
+      "body": "Keep the Friday review\nAssign a facilitator"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "publish",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "55",
+      "version": "1",
+      "visibility": "restricted · TEST · 44",
+      "review": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "title": "Retrospective",
+      "body": "Keep the Friday review\nAssign a facilitator"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "publish",
+    "input": {
+      "resource": "",
+      "id": "55",
+      "version": "1",
+      "visibility": "restricted · TEST · 44",
+      "review": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "title": "Retrospective",
+      "body": "Keep the Friday review\nAssign a facilitator"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "publish",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "55",
+      "version": "1",
+      "visibility": "restricted · TEST · 44",
+      "review": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "title": "Retrospective",
+      "body": "Keep the Friday review\nAssign a facilitator",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "publish",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "55",
+      "version": "1",
+      "visibility": "restricted · TEST · 44",
+      "review": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "title": "Retrospective",
+      "body": "Keep the Friday review\nAssign a facilitator"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "items": [
+        {
+          "id": "55",
+          "version": "1",
+          "state": "current",
+          "parent": "44",
+          "title": "Retrospective",
+          "updated": "2026-12-25T12:00:00Z",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=55",
+          "body": "Keep the Friday review\nAssign a facilitator",
+          "paragraphs": "¶1 Keep the Friday review\n¶2 Assign a facilitator",
+          "citation": "Design [TEST] · Retrospective · v1 · ¶1–2 · https://team.atlassian.net/wiki/pages/viewpage.action?pageId=55"
+        }
+      ],
+      "site": "https://team.atlassian.net",
+      "space": "Design",
+      "root": "33",
+      "asOf": "2026-12-25T12:00:00Z",
+      "next": ""
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "confluence",
+    "operation": "publish",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "55",
+      "version": "1",
+      "visibility": "restricted · TEST · 44",
+      "review": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "title": "Retrospective",
+      "body": "Keep the Friday review\nAssign a facilitator"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "items": [
+        {
+          "id": "55",
+          "version": "1",
+          "state": "current",
+          "parent": "44",
+          "title": "Retrospective",
+          "updated": "2026-12-25T12:00:00Z",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=55",
+          "body": "Keep the Friday review\nAssign a facilitator",
+          "paragraphs": "¶1 Keep the Friday review\n¶2 Assign a facilitator",
+          "citation": "Design [TEST] · Retrospective · v1 · ¶1–2 · https://team.atlassian.net/wiki/pages/viewpage.action?pageId=55"
+        }
+      ],
+      "secret": "forbidden",
+      "site": "https://team.atlassian.net",
+      "space": "Design",
+      "root": "33",
+      "asOf": "2026-12-25T12:00:00Z",
+      "next": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "publish",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "55",
+      "version": "1",
+      "visibility": "restricted · TEST · 44",
+      "review": "",
+      "title": "Retrospective",
+      "body": "Keep the Friday review\nAssign a facilitator"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "update",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "55",
+      "version": "1",
+      "visibility": "restricted · TEST · 44",
+      "review": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "title": "Retrospective",
+      "body": "Rotate the facilitator every month"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "confluence",
+    "operation": "update",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "55",
+      "version": "1",
+      "visibility": "restricted · TEST · 44",
+      "review": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "title": "Retrospective",
+      "body": "Rotate the facilitator every month"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "update",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "55",
+      "version": "1",
+      "visibility": "restricted · TEST · 44",
+      "review": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "title": "Retrospective",
+      "body": "Rotate the facilitator every month"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "update",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "55",
+      "version": "1",
+      "visibility": "restricted · TEST · 44",
+      "review": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "title": "Retrospective",
+      "body": "Rotate the facilitator every month"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "update",
+    "input": {
+      "resource": "",
+      "id": "55",
+      "version": "1",
+      "visibility": "restricted · TEST · 44",
+      "review": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "title": "Retrospective",
+      "body": "Rotate the facilitator every month"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "update",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "55",
+      "version": "1",
+      "visibility": "restricted · TEST · 44",
+      "review": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "title": "Retrospective",
+      "body": "Rotate the facilitator every month",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "update",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "55",
+      "version": "1",
+      "visibility": "restricted · TEST · 44",
+      "review": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "title": "Retrospective",
+      "body": "Rotate the facilitator every month"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "items": [
+        {
+          "id": "55",
+          "version": "2",
+          "state": "current",
+          "parent": "44",
+          "title": "Retrospective",
+          "updated": "2026-12-25T12:00:00Z",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=55",
+          "body": "Keep the Friday review\nAssign a facilitator\nRotate the facilitator every month",
+          "paragraphs": "¶1 Keep the Friday review\n¶2 Assign a facilitator\n¶3 Rotate the facilitator every month",
+          "citation": "Design [TEST] · Retrospective · v2 · ¶1–3 · https://team.atlassian.net/wiki/pages/viewpage.action?pageId=55"
+        }
+      ],
+      "site": "https://team.atlassian.net",
+      "space": "Design",
+      "root": "33",
+      "asOf": "2026-12-25T12:00:00Z",
+      "next": ""
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "confluence",
+    "operation": "update",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "55",
+      "version": "1",
+      "visibility": "restricted · TEST · 44",
+      "review": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "title": "Retrospective",
+      "body": "Rotate the facilitator every month"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "items": [
+        {
+          "id": "55",
+          "version": "2",
+          "state": "current",
+          "parent": "44",
+          "title": "Retrospective",
+          "updated": "2026-12-25T12:00:00Z",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=55",
+          "body": "Keep the Friday review\nAssign a facilitator\nRotate the facilitator every month",
+          "paragraphs": "¶1 Keep the Friday review\n¶2 Assign a facilitator\n¶3 Rotate the facilitator every month",
+          "citation": "Design [TEST] · Retrospective · v2 · ¶1–3 · https://team.atlassian.net/wiki/pages/viewpage.action?pageId=55"
+        }
+      ],
+      "secret": "forbidden",
+      "site": "https://team.atlassian.net",
+      "space": "Design",
+      "root": "33",
+      "asOf": "2026-12-25T12:00:00Z",
+      "next": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "update",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "55",
+      "version": "1",
+      "visibility": "restricted · TEST · 44",
+      "review": "",
+      "title": "Retrospective",
+      "body": "Rotate the facilitator every month"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "review",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "55",
+      "mode": "publish"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "site": "https://team.atlassian.net",
+      "space": "Design",
+      "root": "33",
+      "items": [
+        {
+          "id": "55",
+          "version": "1",
+          "state": "draft",
+          "parent": "44",
+          "title": "Retrospective",
+          "updated": "2026-12-25T12:00:00Z",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=55",
+          "body": "Keep the Friday review\nAssign a facilitator",
+          "paragraphs": "¶1 Keep the Friday review\n¶2 Assign a facilitator",
+          "citation": "Design [TEST] · Retrospective · v1 · ¶1–2 · https://team.atlassian.net/wiki/pages/viewpage.action?pageId=55",
+          "review": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "visibility": "restricted · TEST · 44"
+        }
+      ],
+      "asOf": "2026-12-25T12:00:00Z",
+      "next": ""
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "confluence",
+    "operation": "review",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "55",
+      "mode": "update"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "site": "https://team.atlassian.net",
+      "space": "Design",
+      "root": "33",
+      "items": [
+        {
+          "id": "55",
+          "version": "1",
+          "state": "current",
+          "parent": "44",
+          "title": "Retrospective",
+          "updated": "2026-12-25T12:00:00Z",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=55",
+          "body": "Keep the Friday review\nAssign a facilitator",
+          "paragraphs": "¶1 Keep the Friday review\n¶2 Assign a facilitator",
+          "citation": "Design [TEST] · Retrospective · v1 · ¶1–2 · https://team.atlassian.net/wiki/pages/viewpage.action?pageId=55",
+          "review": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "visibility": "restricted · TEST · 44"
+        }
+      ],
+      "asOf": "2026-12-25T12:00:00Z",
+      "next": ""
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "confluence",
+    "operation": "save",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "44",
+      "version": "2",
+      "visibility": "restricted · TEST · 44",
+      "title": "Retrospective",
+      "body": "Keep the Friday review\nAssign a facilitator"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "save",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "44",
+      "visibility": "restricted · TEST · 44",
+      "review": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "title": "Retrospective",
+      "body": "Keep the Friday review\nAssign a facilitator"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "save",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "44",
+      "version": "2",
+      "review": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "title": "Retrospective",
+      "body": "Keep the Friday review\nAssign a facilitator"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "save",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "version": "2",
+      "visibility": "restricted · TEST · 44",
+      "review": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "title": "Retrospective",
+      "body": "Keep the Friday review\nAssign a facilitator"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "save",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "44",
+      "version": "2",
+      "visibility": "restricted · TEST · 44",
+      "review": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "title": "Retrospective"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "save",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "44",
+      "version": "2",
+      "visibility": "restricted · TEST · 44",
+      "review": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "body": "Keep the Friday review\nAssign a facilitator"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "save",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "44",
+      "version": "2",
+      "visibility": "restricted · TEST · 44",
+      "review": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "title": "Retrospective",
+      "body": "Keep the Friday review\nAssign a facilitator"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "site": "https://team.atlassian.net",
+      "space": "Design",
+      "root": "33",
+      "items": [],
+      "asOf": "2026-12-25T12:00:00Z",
+      "next": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "save",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "44",
+      "version": "2",
+      "visibility": "restricted · TEST · 44",
+      "review": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "title": "Retrospective",
+      "body": "Keep the Friday review\nAssign a facilitator"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "site": "https://team.atlassian.net",
+      "space": "Design",
+      "root": "33",
+      "items": [
+        {
+          "id": "55",
+          "version": "1",
+          "state": "current",
+          "parent": "44",
+          "title": "Retrospective",
+          "updated": "2026-12-25T12:00:00Z",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=55",
+          "body": "Keep the Friday review\nAssign a facilitator",
+          "paragraphs": "¶1 Keep the Friday review\n¶2 Assign a facilitator",
+          "citation": "Design [TEST] · Retrospective · v1 · ¶1–2 · https://team.atlassian.net/wiki/pages/viewpage.action?pageId=55"
+        }
+      ],
+      "asOf": "2026-12-25T12:00:00Z",
+      "next": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "save",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "44",
+      "version": "2",
+      "visibility": "restricted · TEST · 44",
+      "review": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "title": "Retrospective",
+      "body": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "publish",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "55",
+      "version": "1",
+      "visibility": "restricted · TEST · 44",
+      "title": "Retrospective",
+      "body": "Keep the Friday review\nAssign a facilitator"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "publish",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "55",
+      "visibility": "restricted · TEST · 44",
+      "review": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "title": "Retrospective",
+      "body": "Keep the Friday review\nAssign a facilitator"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "publish",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "55",
+      "version": "1",
+      "review": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "title": "Retrospective",
+      "body": "Keep the Friday review\nAssign a facilitator"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "publish",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "version": "1",
+      "visibility": "restricted · TEST · 44",
+      "review": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "title": "Retrospective",
+      "body": "Keep the Friday review\nAssign a facilitator"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "publish",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "55",
+      "version": "1",
+      "visibility": "restricted · TEST · 44",
+      "review": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "title": "Retrospective"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "publish",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "55",
+      "version": "1",
+      "visibility": "restricted · TEST · 44",
+      "review": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "body": "Keep the Friday review\nAssign a facilitator"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "publish",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "55",
+      "version": "1",
+      "visibility": "restricted · TEST · 44",
+      "review": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "title": "Retrospective",
+      "body": "Keep the Friday review\nAssign a facilitator"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "site": "https://team.atlassian.net",
+      "space": "Design",
+      "root": "33",
+      "items": [],
+      "asOf": "2026-12-25T12:00:00Z",
+      "next": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "publish",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "55",
+      "version": "1",
+      "visibility": "restricted · TEST · 44",
+      "review": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "title": "Retrospective",
+      "body": "Keep the Friday review\nAssign a facilitator"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "site": "https://team.atlassian.net",
+      "space": "Design",
+      "root": "33",
+      "items": [
+        {
+          "id": "55",
+          "version": "1",
+          "state": "draft",
+          "parent": "44",
+          "title": "Retrospective",
+          "updated": "2026-12-25T12:00:00Z",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=55",
+          "body": "Keep the Friday review\nAssign a facilitator",
+          "paragraphs": "¶1 Keep the Friday review\n¶2 Assign a facilitator",
+          "citation": "Design [TEST] · Retrospective · v1 · ¶1–2 · https://team.atlassian.net/wiki/pages/viewpage.action?pageId=55"
+        }
+      ],
+      "asOf": "2026-12-25T12:00:00Z",
+      "next": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "publish",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "55",
+      "version": "1",
+      "visibility": "restricted · TEST · 44",
+      "review": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "title": "Retrospective",
+      "body": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "update",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "55",
+      "version": "1",
+      "visibility": "restricted · TEST · 44",
+      "title": "Retrospective",
+      "body": "Rotate the facilitator every month"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "update",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "55",
+      "visibility": "restricted · TEST · 44",
+      "review": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "title": "Retrospective",
+      "body": "Rotate the facilitator every month"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "update",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "55",
+      "version": "1",
+      "review": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "title": "Retrospective",
+      "body": "Rotate the facilitator every month"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "update",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "version": "1",
+      "visibility": "restricted · TEST · 44",
+      "review": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "title": "Retrospective",
+      "body": "Rotate the facilitator every month"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "update",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "55",
+      "version": "1",
+      "visibility": "restricted · TEST · 44",
+      "review": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "title": "Retrospective"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "update",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "55",
+      "version": "1",
+      "visibility": "restricted · TEST · 44",
+      "review": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "body": "Rotate the facilitator every month"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "update",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "55",
+      "version": "1",
+      "visibility": "restricted · TEST · 44",
+      "review": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "title": "Retrospective",
+      "body": "Rotate the facilitator every month"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "site": "https://team.atlassian.net",
+      "space": "Design",
+      "root": "33",
+      "items": [],
+      "asOf": "2026-12-25T12:00:00Z",
+      "next": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "update",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "55",
+      "version": "1",
+      "visibility": "restricted · TEST · 44",
+      "review": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "title": "Retrospective",
+      "body": "Rotate the facilitator every month"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "site": "https://team.atlassian.net",
+      "space": "Design",
+      "root": "33",
+      "items": [
+        {
+          "id": "55",
+          "version": "2",
+          "state": "draft",
+          "parent": "44",
+          "title": "Retrospective",
+          "updated": "2026-12-25T12:00:00Z",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=55",
+          "body": "Keep the Friday review\nAssign a facilitator\nRotate the facilitator every month",
+          "paragraphs": "¶1 Keep the Friday review\n¶2 Assign a facilitator\n¶3 Rotate the facilitator every month",
+          "citation": "Design [TEST] · Retrospective · v2 · ¶1–3 · https://team.atlassian.net/wiki/pages/viewpage.action?pageId=55"
+        }
+      ],
+      "asOf": "2026-12-25T12:00:00Z",
+      "next": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "update",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "55",
+      "version": "1",
+      "visibility": "restricted · TEST · 44",
+      "review": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "title": "Retrospective",
+      "body": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "review",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "44",
+      "mode": "delete"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "review",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "44",
+      "mode": "save"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "site": "https://team.atlassian.net",
+      "space": "Design",
+      "root": "33",
+      "items": [
+        {
+          "id": "44",
+          "version": "2",
+          "title": "Review",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=44",
+          "state": "current",
+          "updated": "2026-12-25T12:00:00Z",
+          "parent": "33"
+        }
+      ],
+      "asOf": "2026-12-25T12:00:00Z",
+      "next": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "detail",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "44",
+      "version": "1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "site": "https://team.atlassian.net",
+      "space": "Design",
+      "root": "33",
+      "items": [
+        {
+          "id": "44",
+          "version": "1",
+          "state": "historical",
+          "parent": "33",
+          "title": "Review",
+          "updated": "2026-12-25T12:00:00Z",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=44&pageVersion=1",
+          "body": "Decision\nMove the Friday review",
+          "paragraphs": "¶1 Decision\n¶2 Move the Friday review",
+          "citation": "Design [TEST] · Review · v1 · ¶1–2 · https://team.atlassian.net/wiki/pages/viewpage.action?pageId=44&pageVersion=1"
+        }
+      ],
+      "asOf": "2026-12-25T12:00:00Z",
+      "next": ""
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "confluence",
+    "operation": "detail",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "id": "44"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "site": "https://team.atlassian.net",
+      "space": "Design",
+      "root": "33",
+      "items": [
+        {
+          "id": "44",
+          "version": "2",
+          "state": "current",
+          "parent": "33",
+          "title": "Review",
+          "updated": "2026-12-25T12:00:00Z",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=44",
+          "body": "Decision\nKeep the Friday review",
+          "paragraphs": "¶1 Decision\n¶2 Keep the Friday review",
+          "citation": "Design [TEST] · Review · v2 · ¶1–2 · https://team.atlassian.net/wiki/pages/viewpage.action?pageId=44",
+          "review": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "asOf": "2026-12-25T12:00:00Z",
+      "next": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "search",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "query": "review"
+    },
+    "caller": "view",
+    "output": {
+      "status": "partial",
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "site": "https://team.atlassian.net",
+      "space": "Design",
+      "root": "33",
+      "items": [
+        {
+          "id": "44",
+          "version": "2",
+          "title": "Review",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=44",
+          "state": "current",
+          "updated": "2026-12-25T12:00:00Z",
+          "parent": "33"
+        }
+      ],
+      "asOf": "2026-12-25T12:00:00Z",
+      "next": "2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "confluence",
+    "operation": "search",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "query": "review",
+      "page": "2"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "site": "https://team.atlassian.net",
+      "space": "Design",
+      "root": "33",
+      "items": [
+        {
+          "id": "77",
+          "version": "2",
+          "title": "Retrospective review",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=77",
+          "state": "current",
+          "updated": "2026-12-25T12:00:00Z",
+          "parent": "33"
+        }
+      ],
+      "asOf": "2026-12-25T12:00:00Z",
+      "next": ""
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "confluence",
+    "operation": "search",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "query": "review"
+    },
+    "caller": "view",
+    "output": {
+      "status": "empty",
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "site": "https://team.atlassian.net",
+      "space": "Design",
+      "root": "33",
+      "items": [],
+      "asOf": "2026-12-25T12:00:00Z",
+      "next": ""
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "confluence",
+    "operation": "search",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "query": "review"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "site": "https://team.atlassian.net",
+      "space": "Design",
+      "root": "33",
+      "items": [
+        {
+          "id": "44",
+          "version": "2",
+          "state": "current",
+          "parent": "33",
+          "title": "Review",
+          "updated": "2026-12-25T12:00:00Z",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=44",
+          "body": "Decision\nKeep the Friday review",
+          "paragraphs": "¶1 Decision\n¶2 Keep the Friday review",
+          "citation": "Design [TEST] · Review · v2 · ¶1–2 · https://team.atlassian.net/wiki/pages/viewpage.action?pageId=44"
+        }
+      ],
+      "asOf": "2026-12-25T12:00:00Z",
+      "next": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "search",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "query": "review"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "site": "https://team.atlassian.net",
+      "space": "Design",
+      "root": "33",
+      "items": [
+        {
+          "id": "44",
+          "version": "2",
+          "title": "Review",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=44",
+          "state": "current",
+          "updated": "2026-12-25T12:00:00Z",
+          "parent": "33"
+        },
+        {
+          "id": "44",
+          "version": "2",
+          "title": "Review",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=44",
+          "state": "current",
+          "updated": "2026-12-25T12:00:00Z",
+          "parent": "33"
+        },
+        {
+          "id": "44",
+          "version": "2",
+          "title": "Review",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=44",
+          "state": "current",
+          "updated": "2026-12-25T12:00:00Z",
+          "parent": "33"
+        },
+        {
+          "id": "44",
+          "version": "2",
+          "title": "Review",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=44",
+          "state": "current",
+          "updated": "2026-12-25T12:00:00Z",
+          "parent": "33"
+        },
+        {
+          "id": "44",
+          "version": "2",
+          "title": "Review",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=44",
+          "state": "current",
+          "updated": "2026-12-25T12:00:00Z",
+          "parent": "33"
+        },
+        {
+          "id": "44",
+          "version": "2",
+          "title": "Review",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=44",
+          "state": "current",
+          "updated": "2026-12-25T12:00:00Z",
+          "parent": "33"
+        },
+        {
+          "id": "44",
+          "version": "2",
+          "title": "Review",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=44",
+          "state": "current",
+          "updated": "2026-12-25T12:00:00Z",
+          "parent": "33"
+        },
+        {
+          "id": "44",
+          "version": "2",
+          "title": "Review",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=44",
+          "state": "current",
+          "updated": "2026-12-25T12:00:00Z",
+          "parent": "33"
+        },
+        {
+          "id": "44",
+          "version": "2",
+          "title": "Review",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=44",
+          "state": "current",
+          "updated": "2026-12-25T12:00:00Z",
+          "parent": "33"
+        },
+        {
+          "id": "44",
+          "version": "2",
+          "title": "Review",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=44",
+          "state": "current",
+          "updated": "2026-12-25T12:00:00Z",
+          "parent": "33"
+        },
+        {
+          "id": "44",
+          "version": "2",
+          "title": "Review",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=44",
+          "state": "current",
+          "updated": "2026-12-25T12:00:00Z",
+          "parent": "33"
+        }
+      ],
+      "asOf": "2026-12-25T12:00:00Z",
+      "next": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "recent",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33"
+    },
+    "caller": "widget",
+    "output": {
+      "status": "ok",
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "site": "https://team.atlassian.net",
+      "space": "Design",
+      "root": "33",
+      "items": [
+        {
+          "id": "44",
+          "version": "2",
+          "state": "current",
+          "parent": "33",
+          "title": "Review",
+          "updated": "2026-12-25T12:00:00Z",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=44",
+          "body": "Decision\nKeep the Friday review",
+          "paragraphs": "¶1 Decision\n¶2 Keep the Friday review",
+          "citation": "Design [TEST] · Review · v2 · ¶1–2 · https://team.atlassian.net/wiki/pages/viewpage.action?pageId=44"
+        }
+      ],
+      "asOf": "2026-12-25T12:00:00Z",
+      "next": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "confluence",
+    "operation": "recent",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33"
+    },
+    "caller": "widget",
+    "output": {
+      "status": "ok",
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "site": "https://team.atlassian.net",
+      "space": "Design",
+      "root": "33",
+      "items": [
+        {
+          "id": "44",
+          "version": "2",
+          "title": "Review",
+          "link": "https://team.atlassian.net/wiki/pages/viewpage.action?pageId=44",
+          "state": "current",
+          "updated": "2026-12-25T12:00:00Z",
+          "parent": "33"
+        }
+      ],
+      "asOf": "2026-12-25T12:00:00Z",
+      "next": ""
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "confluence",
+    "operation": "recent",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33"
+    },
+    "caller": "widget",
+    "output": {
+      "status": "rateLimited",
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "items": [],
+      "retryAfter": 60
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "confluence",
+    "operation": "recent",
+    "input": {
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33"
+    },
+    "caller": "widget",
+    "output": {
+      "status": "offline",
+      "resource": "confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33",
+      "items": []
+    },
+    "expect": "accept"
+  }
+]

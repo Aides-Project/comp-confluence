@@ -1,12 +1,69 @@
 {
   "schemaVersion": 1,
-  "id": "writing",
-  "name": "Writing",
+  "id": "confluence",
+  "name": "Confluence",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Polish a paragraph while preserving its meaning.",
+  "minAidesVersion": "0.8.3",
+  "description": "Search a Confluence page tree, compare versions and review drafts before publishing.",
   "license": "MIT",
+  "connectors": [
+    {
+      "id": "confluence",
+      "name": "Confluence Cloud",
+      "entry": "connector/confluence.json"
+    }
+  ],
+  "keywords": [
+    "Confluence",
+    "Atlassian",
+    "wiki",
+    "page tree",
+    "revision",
+    "draft",
+    "retrospective",
+    "知识库",
+    "空间",
+    "页面树",
+    "版本",
+    "草稿",
+    "复盘"
+  ],
+  "views": [
+    {
+      "id": "confluence",
+      "name": "Confluence pages",
+      "entry": "views/confluence.json",
+      "requires": [
+        "connector:confluence"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "confluence",
+      "name": "Recent Confluence changes",
+      "entry": "widgets/confluence.json",
+      "requires": [
+        "connector:confluence"
+      ]
+    }
+  ],
   "skills": [
-    { "id": "example", "name": "Edit prose", "entry": "skills/example/SKILL.md" }
+    {
+      "id": "confluence",
+      "name": "Review decisions in Confluence",
+      "description": "Learn how to check a decision, cite its revision and draft a retrospective in the native page. This guide has no page access.",
+      "entry": "skills/confluence/SKILL.md",
+      "aliases": [
+        "Confluence retrospective",
+        "Confluence citations",
+        "Confluence 评审复盘",
+        "Confluence 版本引用"
+      ],
+      "examples": [
+        "Find the last review decision, cite it and draft a retrospective.",
+        "找出上次评审的决定，附出处，拟一页复盘。"
+      ]
+    }
   ]
 }
