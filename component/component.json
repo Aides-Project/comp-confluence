@@ -27,5 +27,15 @@
     "版本",
     "草稿",
     "复盘"
+  ],
+  "views": [
+    {
+      "id": "confluence",
+      "name": "Confluence pages",
+      "entry": "views/confluence.json",
+      "requires": [
+        "connector:confluence"
+      ]
+    }
   ]
 }

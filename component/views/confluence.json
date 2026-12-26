@@ -1,0 +1,353 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.confluence.name",
+  "accessibility": "@l10n:page.access",
+  "emptyState": "@l10n:page.empty",
+  "errorState": "@l10n:page.error",
+  "state": {
+    "resource": "",
+    "parent": "",
+    "page": "1",
+    "query": "",
+    "id": "",
+    "version": "",
+    "mode": "save",
+    "review": "",
+    "visibility": "",
+    "title": "",
+    "body": ""
+  },
+  "actions": [
+    {
+      "id": "tree",
+      "operation": "tree",
+      "name": "@l10n:page.tree",
+      "input": {
+        "resource": "$state.resource",
+        "id": "$state.parent",
+        "page": "$state.page"
+      }
+    },
+    {
+      "id": "search",
+      "operation": "search",
+      "name": "@l10n:page.search",
+      "input": {
+        "resource": "$state.resource",
+        "query": "$state.query",
+        "page": "$state.page"
+      }
+    },
+    {
+      "id": "recent",
+      "operation": "recent",
+      "name": "@l10n:page.recent",
+      "input": {
+        "resource": "$state.resource",
+        "page": "$state.page"
+      }
+    },
+    {
+      "id": "detail",
+      "operation": "detail",
+      "name": "@l10n:page.detail",
+      "input": {
+        "resource": "$state.resource",
+        "id": "$state.id",
+        "version": "$state.version"
+      }
+    },
+    {
+      "id": "diff",
+      "operation": "diff",
+      "name": "@l10n:page.diff",
+      "input": {
+        "resource": "$state.resource",
+        "id": "$state.id",
+        "version": "$state.version"
+      }
+    },
+    {
+      "id": "draft",
+      "operation": "draft",
+      "name": "@l10n:page.draft",
+      "input": {
+        "resource": "$state.resource",
+        "id": "$state.id"
+      }
+    },
+    {
+      "id": "review",
+      "operation": "review",
+      "name": "@l10n:page.review",
+      "input": {
+        "resource": "$state.resource",
+        "id": "$state.id",
+        "mode": "$state.mode"
+      }
+    },
+    {
+      "id": "save",
+      "operation": "save",
+      "name": "@l10n:page.save",
+      "input": {
+        "resource": "$state.resource",
+        "id": "$state.id",
+        "version": "$state.version",
+        "visibility": "$state.visibility",
+        "review": "$state.review",
+        "title": "$state.title",
+        "body": "$state.body"
+      }
+    },
+    {
+      "id": "publish",
+      "operation": "publish",
+      "name": "@l10n:page.publish",
+      "input": {
+        "resource": "$state.resource",
+        "id": "$state.id",
+        "version": "$state.version",
+        "visibility": "$state.visibility",
+        "review": "$state.review",
+        "title": "$state.title",
+        "body": "$state.body"
+      }
+    },
+    {
+      "id": "update",
+      "operation": "update",
+      "name": "@l10n:page.update",
+      "input": {
+        "resource": "$state.resource",
+        "id": "$state.id",
+        "version": "$state.version",
+        "visibility": "$state.visibility",
+        "review": "$state.review",
+        "title": "$state.title",
+        "body": "$state.body"
+      }
+    }
+  ],
+  "layout": [
+    { "type": "binding", "title": "@l10n:page.connection" },
+    {
+      "type": "form",
+      "title": "@l10n:page.browse",
+      "children": [
+        { "type": "text", "text": "@l10n:page.rootHint" },
+        { "type": "input", "id": "resource", "title": "@l10n:page.resource", "required": true },
+        { "type": "input", "id": "page", "title": "@l10n:page.page" },
+        { "type": "text", "text": "@l10n:page.paging" },
+        { "type": "input", "id": "parent", "title": "@l10n:page.parent", "action": "tree" },
+        { "type": "text", "text": "@l10n:page.parentHint" },
+        {
+          "type": "row",
+          "children": [
+            { "type": "button", "action": "tree", "title": "@l10n:page.tree" },
+            { "type": "button", "action": "recent", "title": "@l10n:page.recent" }
+          ]
+        },
+        { "type": "search", "id": "query", "title": "@l10n:page.query", "action": "search", "required": true },
+        { "type": "text", "text": "@l10n:page.queryHint" },
+        { "type": "button", "action": "search", "title": "@l10n:page.search" }
+      ]
+    },
+    {
+      "type": "result",
+      "action": "tree",
+      "itemsKey": "items",
+      "title": "@l10n:page.children",
+      "fields": ["title", "id", "parent", "version", "updated", "link"],
+      "columns": {
+        "title": { "label": "@l10n:page.title" },
+        "id": { "label": "@l10n:page.id" },
+        "parent": { "label": "@l10n:page.parent" },
+        "version": { "label": "@l10n:page.version" },
+        "updated": {
+          "label": "@l10n:page.updated",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "link": { "label": "@l10n:page.link" }
+      }
+    },
+    {
+      "type": "result",
+      "action": "search",
+      "itemsKey": "items",
+      "title": "@l10n:page.matches",
+      "highlight": "query",
+      "fields": ["title", "id", "parent", "version", "updated", "link"],
+      "columns": {
+        "title": { "label": "@l10n:page.title" },
+        "id": { "label": "@l10n:page.id" },
+        "parent": { "label": "@l10n:page.parent" },
+        "version": { "label": "@l10n:page.version" },
+        "updated": {
+          "label": "@l10n:page.updated",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "link": { "label": "@l10n:page.link" }
+      }
+    },
+    {
+      "type": "result",
+      "action": "recent",
+      "itemsKey": "items",
+      "title": "@l10n:page.recent",
+      "fields": ["title", "id", "parent", "version", "updated", "link"],
+      "columns": {
+        "title": { "label": "@l10n:page.title" },
+        "id": { "label": "@l10n:page.id" },
+        "parent": { "label": "@l10n:page.parent" },
+        "version": { "label": "@l10n:page.version" },
+        "updated": {
+          "label": "@l10n:page.updated",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "link": { "label": "@l10n:page.link" }
+      }
+    },
+    {
+      "type": "form",
+      "title": "@l10n:page.reading",
+      "children": [
+        { "type": "input", "id": "id", "title": "@l10n:page.id", "action": "detail", "required": true },
+        { "type": "input", "id": "version", "title": "@l10n:page.version", "action": "detail" },
+        { "type": "text", "text": "@l10n:page.versionHint" },
+        {
+          "type": "row",
+          "children": [
+            { "type": "button", "action": "detail", "title": "@l10n:page.detail" },
+            { "type": "button", "action": "diff", "title": "@l10n:page.diff" },
+            { "type": "button", "action": "draft", "title": "@l10n:page.draft" }
+          ]
+        },
+        { "type": "text", "text": "@l10n:page.citationHint" }
+      ]
+    },
+    {
+      "type": "result",
+      "action": "detail",
+      "itemsKey": "items",
+      "title": "@l10n:page.pageText",
+      "fields": ["title", "id", "parent", "version", "state", "updated", "link", "citation", "paragraphs"],
+      "columns": {
+        "title": { "label": "@l10n:page.title" },
+        "id": { "label": "@l10n:page.id" },
+        "parent": { "label": "@l10n:page.parent" },
+        "version": { "label": "@l10n:page.version" },
+        "state": { "label": "@l10n:page.state" },
+        "updated": {
+          "label": "@l10n:page.updated",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "link": { "label": "@l10n:page.link" },
+        "citation": { "label": "@l10n:page.citation" },
+        "paragraphs": { "label": "@l10n:page.paragraphs" }
+      }
+    },
+    {
+      "type": "result",
+      "action": "diff",
+      "itemsKey": "items",
+      "title": "@l10n:page.comparison",
+      "fields": ["title", "id", "parent", "version", "state", "updated", "link", "citation", "changes", "paragraphs"],
+      "columns": {
+        "title": { "label": "@l10n:page.title" },
+        "id": { "label": "@l10n:page.id" },
+        "parent": { "label": "@l10n:page.parent" },
+        "version": { "label": "@l10n:page.version" },
+        "state": { "label": "@l10n:page.state" },
+        "updated": {
+          "label": "@l10n:page.updated",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "link": { "label": "@l10n:page.link" },
+        "citation": { "label": "@l10n:page.citation" },
+        "changes": { "label": "@l10n:page.changes" },
+        "paragraphs": { "label": "@l10n:page.paragraphs" }
+      }
+    },
+    {
+      "type": "result",
+      "action": "draft",
+      "itemsKey": "items",
+      "title": "@l10n:page.draftText",
+      "fields": ["title", "id", "parent", "version", "state", "updated", "citation", "paragraphs"],
+      "columns": {
+        "title": { "label": "@l10n:page.title" },
+        "id": { "label": "@l10n:page.id" },
+        "parent": { "label": "@l10n:page.parent" },
+        "version": { "label": "@l10n:page.version" },
+        "state": { "label": "@l10n:page.state" },
+        "updated": {
+          "label": "@l10n:page.updated",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "citation": { "label": "@l10n:page.citation" },
+        "paragraphs": { "label": "@l10n:page.paragraphs" }
+      }
+    },
+    {
+      "type": "result",
+      "action": "review",
+      "itemsKey": "items",
+      "title": "@l10n:page.checked",
+      "fields": ["title", "id", "version", "state"],
+      "columns": {
+        "title": { "label": "@l10n:page.title" },
+        "id": { "label": "@l10n:page.id" },
+        "version": { "label": "@l10n:page.version" },
+        "state": { "label": "@l10n:page.state" }
+      }
+    },
+    {
+      "type": "result",
+      "action": "save",
+      "itemsKey": "items",
+      "title": "@l10n:page.saved",
+      "fields": ["title", "id", "version", "state"],
+      "columns": {
+        "title": { "label": "@l10n:page.title" },
+        "id": { "label": "@l10n:page.id" },
+        "version": { "label": "@l10n:page.version" },
+        "state": { "label": "@l10n:page.state" }
+      }
+    },
+    {
+      "type": "result",
+      "action": "publish",
+      "itemsKey": "items",
+      "title": "@l10n:page.published",
+      "fields": ["title", "id", "version", "state"],
+      "columns": {
+        "title": { "label": "@l10n:page.title" },
+        "id": { "label": "@l10n:page.id" },
+        "version": { "label": "@l10n:page.version" },
+        "state": { "label": "@l10n:page.state" }
+      }
+    },
+    {
+      "type": "result",
+      "action": "update",
+      "itemsKey": "items",
+      "title": "@l10n:page.appended",
+      "fields": ["title", "id", "version", "state"],
+      "columns": {
+        "title": { "label": "@l10n:page.title" },
+        "id": { "label": "@l10n:page.id" },
+        "version": { "label": "@l10n:page.version" },
+        "state": { "label": "@l10n:page.state" }
+      }
+    },
+    { "type": "text", "text": "@l10n:page.safety" },
+    { "type": "text", "text": "@l10n:page.recover" }
+  ]
+}
