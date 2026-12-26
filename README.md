@@ -4,7 +4,7 @@
 
 ## Overview
 
-Find a decision in Confluence Cloud, check which revision it came from and prepare a follow-up page. You choose the site, space and page tree. This local build needs a reviewed Confluence connection before it can access a live site.
+Find a decision in Confluence Cloud, check which revision it came from and prepare a follow-up page. You choose the site, space and page tree. Live site access requires a reviewed Confluence connection.
 
 ## Features
 
@@ -44,7 +44,7 @@ Content and derived information are restricted to native display. The Skill has 
 
 ## Development
 
-Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26). Repeat with the reviewed candidate tools to verify both service negotiation markers. Keep workflow pins unchanged until compatible tools are publicly available and approved.
+Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. Before installation, check that `inspect` lists service v1, ecosystemServices v2 and serviceGroups v1 under hostRequirements.
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect
@@ -58,7 +58,7 @@ node "$AIDES_COMPONENT_CLI" package component dist
 node "$AIDES_COMPONENT_CLI" verify dist/confluence-1.0.0.zip dist/confluence-1.0.0.zip.sha256
 ~~~
 
-With the candidate CLI and AIDES_DEBUG_SERVER set to the matching debug executable, run the isolated lifecycle test below. This test installs a local ZIP without connecting to Atlassian. Follow the [connection checklist](CONNECTION.md) before authorized sandbox validation.
+With AIDES_DEBUG_SERVER set to the matching debug executable, run the isolated lifecycle test below. This test installs a local ZIP without connecting to Atlassian. Follow the [connection checklist](CONNECTION.md) before authorized sandbox validation.
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect dist/confluence-1.0.0.zip
