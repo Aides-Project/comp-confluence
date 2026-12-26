@@ -4,7 +4,7 @@
 
 ## 概述 {#overview}
 
-在 Confluence Cloud 查找评审决定，核对原文版本，准备后续复盘。你可以指定站点、空间和页面树。本地开发版需要经审核的 Confluence 连接才能访问真实站点。
+在 Confluence Cloud 查找评审决定，核对原文版本，准备后续复盘。你可以指定站点、空间和页面树。访问真实站点需要经审核的 Confluence 连接。
 
 ## 功能 {#features}
 
@@ -44,9 +44,9 @@
 
 ## 开发 {#development}
 
-使用 Node.js 24.12 或更高版本，将 AIDES_COMPONENT_CLI 指向[固定工具版本](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26)的 cli/index.mts 绝对路径。按[英文开发步骤](README.md#development)检查源码、双语词典、契约、测试、文档和压缩包。用已评审的候选工具复跑并确认两项服务协商标记。兼容工具公开且通过审核后才能更新工作流引用。
+使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)中 cli/index.mts 的绝对路径，CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)检查源码、双语词典、契约、测试、文档和压缩包。安装前确认 `inspect` 的 hostRequirements 包含 service v1、ecosystemServices v2 和 serviceGroups v1。
 
-将 AIDES_DEBUG_SERVER 指向匹配的调试服务端，使用候选 CLI 在隔离工作区安装并卸载本地包。测试不连接 Atlassian。获准沙箱验证前请核对[连接清单](CONNECTION.md)。
+将 AIDES_DEBUG_SERVER 指向匹配的调试服务端，在隔离工作区安装并卸载本地包。测试不连接 Atlassian。获准沙箱验证前请核对[连接清单](CONNECTION.md)。
 
 ## 贡献 {#contributing}
 
