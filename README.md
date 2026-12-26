@@ -61,6 +61,7 @@ With the candidate CLI and AIDES_DEBUG_SERVER set to the matching debug executab
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect dist/confluence-1.0.0.zip
+node test/isolated.mjs dist/confluence-1.0.0.zip
 node "$(dirname "$AIDES_COMPONENT_CLI")/isolated.mts" dist/confluence-1.0.0.zip
 ~~~
 
