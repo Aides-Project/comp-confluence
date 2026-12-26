@@ -76,5 +76,7 @@
     "one": "{count} second",
     "other": "{count} seconds"
   },
-  "tile.read": "Expand a row for its page ID. Open the widget heading, select the same root and enter the ID to read the page."
+  "tile.read": "Expand a row for its page ID. Open the widget heading, select the same root and enter the ID to read the page.",
+  "skill.confluence.name": "Review decisions in Confluence",
+  "skill.confluence.description": "Learn how to check a decision, cite its revision and draft a retrospective in the native page. This guide has no page access."
 }

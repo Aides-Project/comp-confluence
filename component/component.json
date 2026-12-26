@@ -47,5 +47,23 @@
         "connector:confluence"
       ]
     }
+  ],
+  "skills": [
+    {
+      "id": "confluence",
+      "name": "Review decisions in Confluence",
+      "description": "Learn how to check a decision, cite its revision and draft a retrospective in the native page. This guide has no page access.",
+      "entry": "skills/confluence/SKILL.md",
+      "aliases": [
+        "Confluence retrospective",
+        "Confluence citations",
+        "Confluence 评审复盘",
+        "Confluence 版本引用"
+      ],
+      "examples": [
+        "Find the last review decision, cite it and draft a retrospective.",
+        "找出上次评审的决定，附出处，拟一页复盘。"
+      ]
+    }
   ]
 }

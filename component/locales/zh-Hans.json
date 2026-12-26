@@ -75,5 +75,7 @@
   "tile.seconds": {
     "other": "{count} 秒"
   },
-  "tile.read": "展开一行查看页面 ID。点按小组件标题，选择同一根页面，输入 ID 后选择“阅读页面”。"
+  "tile.read": "展开一行查看页面 ID。点按小组件标题，选择同一根页面，输入 ID 后选择“阅读页面”。",
+  "skill.confluence.name": "在 Confluence 核对评审决定",
+  "skill.confluence.description": "了解如何在原生页面核对决定、引用具体版本并起草复盘。此技能无法访问页面。"
 }
