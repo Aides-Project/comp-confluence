@@ -14,7 +14,9 @@ import { pathToFileURL } from 'node:url'
 const { AIDES_COMPONENT_CLI: cli, AIDES_DEBUG_SERVER: server } = process.env
 const zip = process.argv[2]
 assert(zip && isAbsolute(cli) && isAbsolute(server))
-const { manageRequest, checkServer, checkInstallation } = await import(new URL('./lib/isolated.mts', pathToFileURL(cli)))
+const {
+  manageRequest, checkServer, checkInstallation, planWidgetPlacement, checkWidgetPlacement
+} = await import(new URL('./lib/isolated.mts', pathToFileURL(cli)))
 const run = (...args) => JSON.parse(execFileSync(process.execPath, [cli, ...args]))
 assert.equal(run('verify', zip, zip + '.sha256').ok, true)
 const { manifest, hostRequirements } = run('inspect', zip)
@@ -152,6 +154,16 @@ try {
     const active = await catalog()
     const bound = active.bindings.find(row => row.kind === kind)
     const scope = {area, binding:bound.id, version:bound.version, presentationVersion:4}
+    if (widget) {
+      const placement = planWidgetPlacement(active, bound, randomUUID().toUpperCase())
+      if (placement) {
+        const hidden = await api('page', scope, true)
+        assert.equal(hidden, 403)
+        const receipt = await api('widgetLayout', placement)
+        checkWidgetPlacement(await catalog(), placement, receipt)
+        checks.placement = { hidden, verified: true }
+      }
+    }
     const { widgetPresentation, ...livePage } = page
     assert.equal(widgetPresentation?.version, widget ? 1 : undefined)
     assert.deepEqual((await api('page',scope)).page, livePage)
