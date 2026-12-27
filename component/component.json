@@ -3,14 +3,14 @@
   "id": "confluence",
   "name": "Confluence",
   "version": "1.0.0",
-  "minAidesVersion": "0.8.3",
+  "minAidesVersion": "0.8.6",
   "description": "Search a Confluence page tree, compare versions and review drafts before publishing.",
   "license": "MIT",
   "connectors": [
     {
       "id": "confluence",
       "name": "Confluence Cloud",
-      "entry": "connector/confluence.json"
+      "entry": "connectors/confluence.json"
     }
   ],
   "keywords": [

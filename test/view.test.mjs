@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import page from '../component/views/confluence.json' with {type: 'json'}
-import connector from '../component/connector/confluence.json' with {type: 'json'}
+import connector from '../component/connectors/confluence.json' with {type: 'json'}
 import fixtures from './fixtures/contracts.json' with {type: 'json'}
 
 const flatten = nodes => nodes.flatMap(node => [node, ...flatten(node.children ?? [])])

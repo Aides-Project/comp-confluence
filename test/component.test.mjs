@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import manifest from '../component/component.json' with { type: 'json' }
-import connector from '../component/connector/confluence.json' with { type: 'json' }
+import connector from '../component/connectors/confluence.json' with { type: 'json' }
 import cases from './fixtures/contracts.json' with { type: 'json' }
 
 const operations = Object.fromEntries(connector.operations.map(op => [op.id, op]))
@@ -14,8 +14,8 @@ const response = (id, mode) => accepted.find(row => row.operation === id && row.
 test('Only the approved Confluence host profile receives scoped, closed requests', () => {
   assert.equal(manifest.id, 'confluence')
   assert.equal(manifest.version, '1.0.0')
-  assert.equal(manifest.minAidesVersion, '0.8.3')
-  assert.deepEqual(manifest.connectors, [{ id: 'confluence', name: 'Confluence Cloud', entry: 'connector/confluence.json' }])
+  assert.equal(manifest.minAidesVersion, '0.8.6')
+  assert.deepEqual(manifest.connectors, [{ id: 'confluence', name: 'Confluence Cloud', entry: 'connectors/confluence.json' }])
   assert.deepEqual(connector.connections, [{id: 'confluence', origin: 'https://api.atlassian.com'}])
   assert.deepEqual(connector.resources, [{id: 'resource', type: 'resource'}])
   assert.equal(connector.datasets, undefined)

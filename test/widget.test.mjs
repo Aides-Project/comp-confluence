@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import widget from '../component/widgets/confluence.json' with { type: 'json' }
-import connector from '../component/connector/confluence.json' with { type: 'json' }
+import connector from '../component/connectors/confluence.json' with { type: 'json' }
 import cases from './fixtures/contracts.json' with { type: 'json' }
 
 const recent = connector.operations.find(op => op.id === 'recent')

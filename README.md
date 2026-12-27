@@ -32,7 +32,7 @@ Enable review and each intended action in the owning Area. The native panel carr
 
 ## Requirements
 
-Use Aides 0.8.3 or later with presentation v4, the Confluence adapter and matching `service:1`, `ecosystemServices:2` and `serviceGroups:1` on the client and host. Upgrade incompatible devices first. Live access needs a network connection, an approved sign-in, an eligible Confluence Cloud site and permission to the selected pages. Your organization's plan and policies apply. This component makes no purchases. If sign-in is unavailable, ask the administrator to check registration. Never enter a token.
+Use Aides 0.8.6 or later with presentation v4, the Confluence adapter and matching `service:1`, `ecosystemServices:2` and `serviceGroups:1` on the client and host. Upgrade incompatible devices first. Live access needs a network connection, an approved sign-in, an eligible Confluence Cloud site and permission to the selected pages. Your organization's plan and policies apply. This component makes no purchases. If sign-in is unavailable, ask the administrator to check registration. Never enter a token.
 
 Titles are limited to 255 UTF-8 bytes and submissions to 8,192 UTF-8 bytes and 200 lines. The reader handles up to 512 blocks and 32,768 UTF-8 bytes of visible text. Unrecognized embeds and macros appear as […]. Comparisons cover visible text only. Use Confluence for formatted editing, uncertain permissions, unsupported hierarchies or competing drafts. If offline, reconnect before reading. If rate limited, wait for the indicated interval.
 
