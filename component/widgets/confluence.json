@@ -3,6 +3,23 @@
   "title": "@l10n:widget.confluence.name",
   "accessibility": "@l10n:tile.access",
   "target": "confluence",
+  "size": "medium",
+  "widgetPresentation": {
+    "version": 1,
+    "variants": {
+      "small": { "maxRows": 1 },
+      "medium": { "maxRows": 3 },
+      "large": { "maxRows": 6 }
+    },
+    "sample": {
+      "rows": [
+        {"title": "@l10n:tile.sample.review.title", "value": "@l10n:tile.sample.review.value", "detail": "@l10n:tile.sample.review.detail"},
+        {"title": "@l10n:tile.sample.launch.title", "value": "@l10n:tile.sample.launch.value", "detail": "@l10n:tile.sample.launch.detail"},
+        {"title": "@l10n:tile.sample.roadmap.title", "value": "@l10n:tile.sample.roadmap.value", "detail": "@l10n:tile.sample.roadmap.detail"},
+        {"title": "@l10n:tile.sample.retro.title", "value": "@l10n:tile.sample.retro.value", "detail": "@l10n:tile.sample.retro.detail"}
+      ]
+    }
+  },
   "emptyState": "@l10n:tile.empty",
   "errorState": "@l10n:tile.error",
   "configuration": {

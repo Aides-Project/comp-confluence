@@ -18,7 +18,7 @@
 2. 每行填写一个获准的根，格式为 `confluence.云站点UUID.空间ID.根页面ID`。在站点的 `/_edge/tenant_info` 查看小写[云站点 ID](https://support.atlassian.com/jira/kb/retrieve-my-atlassian-sites-cloud-id/)。向管理员询问数字空间 ID 或查看空间设置，从页面网址取得数字页面 ID。例如空间 22、根页面 33 可写为 `confluence.aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa.22.33`。
 3. 在“Confluence 页面”选择已授权的“根页面引用”。将“父页面 ID”留空，点“浏览子页面”。填入子页面 ID 可继续向下浏览。试试“搜索”关键词“评审”。搜索和近期变更覆盖整棵已授权页面树。关键词限文字、数字及空格，最多 160 个 UTF-8 字节。更改父页面或关键词后，请将页码重设为 1。若有下一页，请按提示填写页码。每页最多 10 项，最多翻到第 10 页。需要更精确的结果时可收窄关键词。
 4. 输入“页面 ID”，点“阅读页面”。“版本”留空时读取最新页面，指定旧版本可以阅读历史内容，也可选择“与当前版本比较”。核实站点、空间、标题、版本和段落编号后再打开原文。重连后请重新查询引用。
-5. 在同一连接和根页面添加“Confluence 近期变更”小组件。展开行可查看页面 ID 和版本。点按小组件标题，核对根页面后输入 ID 阅读。若标题不可用，请在同一连接上启用一个 Confluence 视图。请勿在小组件名称中填写私密标题。
+5. 在“编辑小组件”中选择小号、中号（默认）或大号，预览虚构页面的标题、更新时间和版本。预览不会访问 Confluence。在同一连接和根页面添加“Confluence 近期变更”小组件。展开行可查看页面 ID 和版本。点按小组件标题，核对根页面后输入 ID 阅读。若标题不可用，请在同一连接上启用一个 Confluence 视图。请勿在小组件名称中填写私密标题。
 
 ## 示例 {#examples}
 
@@ -32,7 +32,7 @@
 
 ## 使用条件 {#requirements}
 
-需要 Aides 0.8.6 或更高版本、第 4 版原生展示和 Confluence 适配器。客户端与主机均须支持 `service:1`、`ecosystemServices:2`、`serviceGroups:1`。请先升级不兼容的设备。真实访问需要联网、受审登录、符合条件的 Confluence Cloud 站点及相应页面权限。费用和准入取决于组织套餐及策略。组件不会发起购买。登录不可用时，请管理员核对注册情况，切勿粘贴令牌。
+需要 Aides 0.8.6 或更高版本、第 4 版原生展示和 Confluence 适配器。客户端与主机均须支持 `service:1`、`ecosystemServices:2`、`serviceGroups:1`、`widgetPresentation:1`。请先升级不兼容的设备。真实访问需要联网、受审登录、符合条件的 Confluence Cloud 站点及相应页面权限。费用和准入取决于组织套餐及策略。组件不会发起购买。登录不可用时，请管理员核对注册情况，切勿粘贴令牌。
 
 标题最多 255 个 UTF-8 字节，提交正文最多 8,192 个 UTF-8 字节且不超过 200 行。读取上限为 512 个块及 32,768 个 UTF-8 字节的可见文本。无法识别的嵌入和宏显示为 […]。版本对比只覆盖可见文本。富文本编辑、权限不明、层级不受支持或存在并行草稿时，请回到 Confluence 处理。离线时先重连，限流时请等待提示的时间。
 
@@ -44,7 +44,7 @@
 
 ## 开发 {#development}
 
-使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)中 cli/index.mts 的绝对路径，CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)检查源码、双语词典、契约、测试、文档和压缩包。安装前确认 `inspect` 的 hostRequirements 包含 service v1、ecosystemServices v2 和 serviceGroups v1。
+使用 Node.js 24.12 或更高版本。此未发布源码需要 CLI 和 SDK 同时支持 `connectors/` 目录和 `widgetPresentation` v1。固定版本支持两者之前，请使用兼容的开发版本进行本地检查。将 AIDES_COMPONENT_CLI 设为该版本 cli/index.mts 的绝对路径。发布工作流仍使用[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)，CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)检查源码、双语词典、契约、测试、文档和压缩包。安装前确认 `inspect` 的 hostRequirements 包含 service v1、ecosystemServices v2、serviceGroups v1 和 widgetPresentation v1。
 
 将 AIDES_DEBUG_SERVER 指向匹配的调试服务端，在隔离工作区安装并卸载本地包。测试不连接 Atlassian。获准沙箱验证前请核对[连接清单](CONNECTION.md)。
 

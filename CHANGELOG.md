@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Changed
+
+- Preview recent Confluence changes in three widget sizes using fictional pages. The preview works offline and needs no account access.
+- Upgrade the host and clients to Aides 0.8.6 or later before installing this build. Existing permissions stay the same.
+
 ## 1.0.0
 
 ### Added

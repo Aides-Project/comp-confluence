@@ -3,6 +3,8 @@ import assert from 'node:assert/strict'
 import widget from '../component/widgets/confluence.json' with { type: 'json' }
 import connector from '../component/connectors/confluence.json' with { type: 'json' }
 import cases from './fixtures/contracts.json' with { type: 'json' }
+import en from '../component/locales/en.json' with { type: 'json' }
+import zh from '../component/locales/zh-Hans.json' with { type: 'json' }
 
 const recent = connector.operations.find(op => op.id === 'recent')
 const nodes = widget.layout.flatMap(node => [node, ...(node.children ?? [])])
@@ -88,5 +90,31 @@ test('Only current response metadata supplies the site, space, root, check time 
     assert.deepEqual(output.items, [])
     assert.equal(output.retryAfter > 0, status === 'rateLimited')
     for (const key of ['site', 'space', 'root', 'asOf']) assert.ok(!(key in output))
+  }
+})
+
+test('The three preview sizes show fictional revisions in newest-first order in both languages', () => {
+  const { version, variants, sample } = widget.widgetPresentation
+  assert.equal(version, 1)
+  assert.equal(widget.size, 'medium')
+  assert.deepEqual(variants, { small: { maxRows: 1 }, medium: { maxRows: 3 }, large: { maxRows: 6 } })
+  assert.equal(sample.rows.length, 4)
+  for (const locale of [en, zh]) {
+    const titles = new Set()
+    let previous = '24:00'
+    for (const row of sample.rows) {
+      assert.deepEqual(Object.keys(row).sort(), ['detail', 'title', 'value'])
+      const text = field => {
+        assert.match(row[field], /^@l10n:tile\.sample\./)
+        return locale[row[field].slice('@l10n:'.length)]
+      }
+      assert.match(text('title'), locale === en ? /[A-Za-z]/ : /\p{Script=Han}/u)
+      titles.add(text('title'))
+      assert.match(text('value'), /^(?:[01]\d|2[0-3]):[0-5]\d$/)
+      assert.ok(text('value') < previous)
+      previous = text('value')
+      assert.match(text('detail'), locale === en ? /^Version [1-9]\d*$/ : /^第 [1-9]\d* 版$/)
+    }
+    assert.equal(titles.size, sample.rows.length)
   }
 })

@@ -14,12 +14,12 @@ import { pathToFileURL } from 'node:url'
 const { AIDES_COMPONENT_CLI: cli, AIDES_DEBUG_SERVER: server } = process.env
 const zip = process.argv[2]
 assert(zip && isAbsolute(cli) && isAbsolute(server))
-const { manageRequest, checkInstallation } = await import(new URL('./lib/isolated.mts', pathToFileURL(cli)))
+const { manageRequest, checkServer, checkInstallation } = await import(new URL('./lib/isolated.mts', pathToFileURL(cli)))
 const run = (...args) => JSON.parse(execFileSync(process.execPath, [cli, ...args]))
 assert.equal(run('verify', zip, zip + '.sha256').ok, true)
 const { manifest, hostRequirements } = run('inspect', zip)
 assert.equal(manifest.id, 'confluence')
-assert.deepEqual(hostRequirements, { service: 1, ecosystemServices: 2, serviceGroups: 1 })
+assert.deepEqual(hostRequirements, { service: 1, ecosystemServices: 2, serviceGroups: 1, widgetPresentation: 1 })
 
 const listener = createServer().listen(0, '127.0.0.1')
 await once(listener, 'listening')
@@ -70,12 +70,17 @@ try {
   const catalog = () => api('catalog', { area, localeCapability: 3 })
   const change = async (action, fields, denied) => api(action, { revision: (await catalog()).revision, ...fields }, denied)
   const initial = await catalog()
+  checkServer(initial, hostRequirements)
   const { workspaceID } = initial
   assert.equal(initial.installations.length, 0)
   const install = manageRequest('install', { revision: initial.revision, zip: readFileSync(zip).toString('base64') }, hostRequirements)
   const legacy = structuredClone(install)
   delete legacy.hostCapabilities.serviceGroups
   const incompatible = await call('components/manage', legacy, true)
+  assert.equal((await catalog()).installations.length, 0)
+  const noPresentation = structuredClone(install)
+  delete noPresentation.hostCapabilities.widgetPresentation
+  const unsupportedWidget = await call('components/manage', noPresentation, true)
   assert.equal((await catalog()).installations.length, 0)
   const { installation, generation } = await call('components/manage', install)
   checkInstallation(await catalog(), hostRequirements, installation, generation)
@@ -103,7 +108,7 @@ try {
   assert.equal(connector.kind, 'connector')
   assert.ok(!connector.connection)
   assert.deepEqual(new Set(connector.operations), new Set(binding.operations))
-  const checks = { incompatible, unknown, availability: auth.availability }
+  const checks = { incompatible, unsupportedWidget, unknown, availability: auth.availability }
   for (const group of ['views','widgets','skills']) {
     assert.deepEqual(manifest[group].map(item => item.id), [entry])
   }
@@ -130,7 +135,9 @@ try {
     const active = await catalog()
     const bound = active.bindings.find(row => row.kind === kind)
     const scope = {area, binding:bound.id, version:bound.version, presentationVersion:4}
-    assert.deepEqual((await api('page',scope)).page, page)
+    const { widgetPresentation, ...livePage } = page
+    assert.equal(widgetPresentation?.version, widget ? 1 : undefined)
+    assert.deepEqual((await api('page',scope)).page, livePage)
     const references = widget ? page.dataSources : page.actions
     assert.deepEqual(new Set(references.map(row => row.operation)), new Set(widget ? ['recent'] : operations))
     const denials = {}
