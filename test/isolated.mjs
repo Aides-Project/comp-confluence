@@ -78,11 +78,18 @@ try {
   delete legacy.hostCapabilities.serviceGroups
   const incompatible = await call('components/manage', legacy, true)
   assert.equal((await catalog()).installations.length, 0)
-  const noPresentation = structuredClone(install)
-  delete noPresentation.hostCapabilities.widgetPresentation
-  const unsupportedWidget = await call('components/manage', noPresentation, true)
-  assert.equal((await catalog()).installations.length, 0)
-  const { installation, generation } = await call('components/manage', install)
+  // Widget previews are optional for clients that support all service operations.
+  const oldInstall = structuredClone(install)
+  delete oldInstall.hostCapabilities.widgetPresentation
+  const { installation, generation } = await call('components/manage', oldInstall)
+  const oldRequest = structuredClone(manageRequest('catalog', { area, localeCapability: 3 }, hostRequirements))
+  delete oldRequest.hostCapabilities.widgetPresentation
+  const oldCatalog = await call('components/manage', oldRequest)
+  checkInstallation(oldCatalog, { service: 1, ecosystemServices: 2, serviceGroups: 1 }, installation, generation)
+  const [oldPackage] = oldCatalog.installations
+  assert.ok(!('widgetTemplates' in oldPackage))
+  assert.deepEqual(oldPackage.manifest.widgets, manifest.widgets)
+  assert.equal(oldPackage.presentations['widget.confluence'], 4)
   checkInstallation(await catalog(), hostRequirements, installation, generation)
   const membership = { area, installation, generation, workspaceID }
   await change('join', membership)
@@ -108,11 +115,13 @@ try {
   assert.equal(connector.kind, 'connector')
   assert.ok(!connector.connection)
   assert.deepEqual(new Set(connector.operations), new Set(binding.operations))
-  const checks = { incompatible, unsupportedWidget, unknown, availability: auth.availability }
+  const checks = { incompatible, legacyProjection: true, unknown, availability: auth.availability }
   for (const group of ['views','widgets','skills']) {
     assert.deepEqual(manifest[group].map(item => item.id), [entry])
   }
   assert.deepEqual(installed.languages, ['en','zh-Hans'])
+  assert.equal(installed.widgetTemplates[entry].widgetPresentation.version, 1)
+  assert.notEqual(oldPackage.localeStamp, installed.localeStamp)
   for (const lang of installed.languages) {
     const names = JSON.parse(readFileSync(new URL('../component/locales/' + lang + '.json', import.meta.url)))
     for (const group of ['connectors','views','widgets','skills']) {
@@ -120,6 +129,14 @@ try {
         const key = group.slice(0,-1) + '.' + item.id + '.name'
         assert.equal(installed.locales[lang][key], names[key])
       }
+    }
+    const oldLabels = oldPackage.locales[lang]
+    assert.equal(oldLabels['widget.confluence.name'], names['widget.confluence.name'])
+    const sampleKeys = Object.keys(names).filter(key => key.startsWith('tile.sample.'))
+    assert.ok(sampleKeys.length)
+    for (const key of sampleKeys) {
+      assert.ok(!(key in oldLabels))
+      assert.equal(installed.locales[lang][key], names[key])
     }
     const hint = installed.locales[lang]['connector.confluence.resourceHint']
     assert.equal(hint, names['connector.confluence.resourceHint'])
